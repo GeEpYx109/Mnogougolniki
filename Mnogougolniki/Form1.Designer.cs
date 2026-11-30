@@ -37,6 +37,7 @@
             this.byDefinitionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.jarvisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.chartToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.chartJarvisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -67,21 +68,21 @@
             // circleToolStripMenuItem
             // 
             this.circleToolStripMenuItem.Name = "circleToolStripMenuItem";
-            this.circleToolStripMenuItem.Size = new System.Drawing.Size(448, 54);
+            this.circleToolStripMenuItem.Size = new System.Drawing.Size(287, 54);
             this.circleToolStripMenuItem.Text = "Circle";
             this.circleToolStripMenuItem.Click += new System.EventHandler(this.circleToolStripMenuItem_Click);
             // 
             // squareToolStripMenuItem
             // 
             this.squareToolStripMenuItem.Name = "squareToolStripMenuItem";
-            this.squareToolStripMenuItem.Size = new System.Drawing.Size(448, 54);
+            this.squareToolStripMenuItem.Size = new System.Drawing.Size(287, 54);
             this.squareToolStripMenuItem.Text = "Square";
             this.squareToolStripMenuItem.Click += new System.EventHandler(this.squareToolStripMenuItem_Click);
             // 
             // triangleToolStripMenuItem
             // 
             this.triangleToolStripMenuItem.Name = "triangleToolStripMenuItem";
-            this.triangleToolStripMenuItem.Size = new System.Drawing.Size(448, 54);
+            this.triangleToolStripMenuItem.Size = new System.Drawing.Size(287, 54);
             this.triangleToolStripMenuItem.Text = "Triangle";
             this.triangleToolStripMenuItem.Click += new System.EventHandler(this.triangleToolStripMenuItem_Click);
             // 
@@ -90,7 +91,8 @@
             this.algorythmToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.byDefinitionToolStripMenuItem,
             this.jarvisToolStripMenuItem,
-            this.chartToolStripMenuItem});
+            this.chartToolStripMenuItem,
+            this.chartJarvisToolStripMenuItem});
             this.algorythmToolStripMenuItem.Name = "algorythmToolStripMenuItem";
             this.algorythmToolStripMenuItem.Size = new System.Drawing.Size(182, 48);
             this.algorythmToolStripMenuItem.Text = "Algorythm";
@@ -115,6 +117,13 @@
             this.chartToolStripMenuItem.Size = new System.Drawing.Size(448, 54);
             this.chartToolStripMenuItem.Text = "Chart";
             this.chartToolStripMenuItem.Click += new System.EventHandler(this.chartToolStripMenuItem_Click);
+            // 
+            // chartJarvisToolStripMenuItem
+            // 
+            this.chartJarvisToolStripMenuItem.Name = "chartJarvisToolStripMenuItem";
+            this.chartJarvisToolStripMenuItem.Size = new System.Drawing.Size(448, 54);
+            this.chartJarvisToolStripMenuItem.Text = "ChartJarvis";
+            this.chartJarvisToolStripMenuItem.Click += new System.EventHandler(this.chartJarvisToolStripMenuItem_Click);
             // 
             // Form1
             // 
@@ -148,6 +157,7 @@
         private System.Windows.Forms.ToolStripMenuItem byDefinitionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem jarvisToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem chartToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem chartJarvisToolStripMenuItem;
     }
 }
 

@@ -17,8 +17,20 @@ namespace Mnogougolniki
         Stopwatch sw;
 
         int[] chartN = { 50, 100, 150, 200, 250, 300, 350, 400, 450, 500 };
+        int[] chartNJarvis = {
+            50, 100, 150, 200, 250, 300, 350, 400, 450, 500,
+            550, 600, 650, 700, 750, 800, 850, 900, 950, 1000,
+            1050, 1100, 1150, 1200, 1250, 1300, 1350, 1400, 1450, 1500,
+            1550, 1600, 1650, 1700, 1750, 1800, 1850, 1900, 1950, 2000,
+            2050, 2100, 2150, 2200, 2250, 2300, 2350, 2400, 2450, 2500,
+            2550, 2600, 2650, 2700, 2750, 2800, 2850, 2900, 2950, 3000,
+            3050, 3100, 3150, 3200, 3250, 3300, 3350, 3400, 3450, 3500,
+            3550, 3600, 3650, 3700, 3750, 3800, 3850, 3900, 3950, 4000,
+            4050, 4100, 4150, 4200, 4250, 4300, 4350, 4400, 4450, 4500,
+            4550, 4600, 4650, 4700, 4750, 4800, 4850, 4900, 4950, 5000 };
         double[] tDef = new double[10];
         double[] tJar = new double[10];
+        double[] tChartJarvis = new double[100];
         bool chartReady = false;
         Pen hull1 = new Pen(Color.Green);
         int lastX;
@@ -28,7 +40,7 @@ namespace Mnogougolniki
         vibor figura = vibor.Circle;
         bool isInsideAny;
 
-        enum algorythm {Def, Jar, Chart}
+        enum algorythm {Def, Jar, Chart, ChartJarvis}
         algorythm algor = algorythm.Def;
 
         List <Shape> shapes;
@@ -50,7 +62,7 @@ namespace Mnogougolniki
             Graphics G = e.Graphics;
             if (algor == algorythm.Def) drawhull(G);
             else if (algor == algorythm.Jar) drawhullJarvis (G);
-            if (algor != algorythm.Chart)
+            if (algor != algorythm.Chart && algor != algorythm.ChartJarvis)
             {
                 for (int i = 0; i < shapes.Count - 1; i++)
                 {
@@ -66,7 +78,7 @@ namespace Mnogougolniki
 
                 }
             }
-            else
+            else if (algor == algorythm.Chart)
             {
                 int left = 60;
                 int right = ClientSize.Width - 40;
@@ -107,10 +119,42 @@ namespace Mnogougolniki
                 G.DrawString(maxT.ToString("F1") + " мс", Font, Brushes.Black, 5, top);
                 G.DrawString(maxN + " точек", Font, Brushes.Black, right - 50, bottom + 5);
             }
+            else
+            {
+                int left = 60;
+                int right = ClientSize.Width - 40;
+                int top = 60;
+                int bottom = ClientSize.Height - 40;
+
+                Pen axis = new Pen(Color.Black);
+                Pen penJar = new Pen(Color.Red);
+                G.DrawLine(axis, left, bottom, left, top);
+                G.DrawLine(axis, left, bottom, right, bottom);
+                double maxT = 0.00000001;
+                for (int i = 0; i < chartNJarvis.Length; i++)
+                    maxT = Math.Max(maxT, tChartJarvis[i]);
+                int maxN = chartNJarvis[chartNJarvis.Length - 1];
+
+                float prevX = left;
+                float prevJarY = bottom;
+                for (int i = 0; i < chartNJarvis.Length; i++)
+                {
+                    float x = left + (float)(right - left) * chartNJarvis[i] / maxN;
+                    float yJar = bottom - (float)((bottom - top) * tChartJarvis[i] / maxT);
+                    G.DrawLine(penJar, prevX, prevJarY, x, yJar);
+
+                    prevX = x;
+                    prevJarY = yJar;
+                }
+                G.DrawString("Jarvis", Font, Brushes.Red, right - 80, top + 20);
+                G.DrawString(maxT.ToString("F1") + " мс", Font, Brushes.Black, 5, top);
+                G.DrawString(maxN + " точек", Font, Brushes.Black, right - 50, bottom + 5);
+            }
         }
 
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
+            if (algor == algorythm.Chart || algor == algorythm.ChartJarvis) return;
             isInsideAny = false;
             if (e.Button == MouseButtons.Left)
             {
@@ -167,6 +211,7 @@ namespace Mnogougolniki
 
         private void Form1_MouseMove(object sender, MouseEventArgs e)
         {
+            if (algor == algorythm.Chart || algor == algorythm.ChartJarvis) return;
             int movex = e.X - lastX;
             int movey = e.Y - lastY;
             lastX = e.X;
@@ -189,6 +234,7 @@ namespace Mnogougolniki
 
         private void Form1_MouseUp(object sender, MouseEventArgs e)
         {
+            if (algor == algorythm.Chart || algor == algorythm.ChartJarvis) return;
             foreach (Shape s in shapes)
             {
                 s.Touched = false;
@@ -426,6 +472,41 @@ namespace Mnogougolniki
             }
             shapes = saved;
             chartReady = true;
+        }
+
+        private void chartJarvisToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CalcChartJarvis();
+            algor = algorythm.ChartJarvis;
+            Refresh();
+        }
+
+        private void CalcChartJarvis()
+        {
+            List<Shape> saved = shapes;
+
+            for (int i = 0; i < chartNJarvis.Length; i++)
+            {
+                shapes = new List<Shape>();
+                while (shapes.Count < chartNJarvis[i])
+                {
+                    int x = rnd.Next(0, 500);
+                    int y = rnd.Next(0, 500);
+
+                    bool exists = false;
+                    foreach (Shape s in shapes)
+                    {
+                        if (s.X == x && s.Y == y) exists = true;
+                    }
+                    if (!exists) shapes.Add(new Circle(x, y));
+                }
+
+                sw = Stopwatch.StartNew();
+                drawhullJarvis(null);
+                sw.Stop();
+                tChartJarvis[i] = sw.Elapsed.TotalMilliseconds;
+            }
+            shapes = saved;
         }
     }
 }
